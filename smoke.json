@@ -1,0 +1,53 @@
+{
+  "ok": true,
+  "seconds": 23.46,
+  "python": "3.13.14",
+  "frozen": true,
+  "checks": [
+    {
+      "name": "libraries",
+      "ok": true,
+      "detail": {
+        "PySide6": "6.12.1",
+        "polars": "2.2.0",
+        "openpyxl": "3.1.5",
+        "xlsxwriter": "3.3.5",
+        "xlrd": "2.0.2",
+        "python_calamine": "?",
+        "duckdb": "not bundled (optional)",
+        "pandas": "not bundled (optional)"
+      },
+      "seconds": 0.55
+    },
+    {
+      "name": "file engines",
+      "ok": true,
+      "detail": "xlsx + csv written and read",
+      "seconds": 0.06
+    },
+    {
+      "name": "merge",
+      "ok": true,
+      "detail": "merged 3 + 2 rows",
+      "seconds": 0.04
+    },
+    {
+      "name": "database",
+      "ok": true,
+      "detail": "settings theme=light",
+      "seconds": 0.07
+    },
+    {
+      "name": "screens",
+      "ok": true,
+      "detail": "42 screens opened, both themes applied",
+      "seconds": 22.72
+    },
+    {
+      "name": "help and version",
+      "ok": true,
+      "detail": "version 1.0.0, 47 help topics, frozen=True",
+      "seconds": 0.0
+    }
+  ]
+}
