@@ -25,6 +25,7 @@ from ui.views.formula_view import FormulaView
 from ui.views.group_view import GroupView
 from ui.views.pivot_view import PivotView
 from ui.views.lookup_view import LookupView
+from ui.views.partial_lookup_view import PartialLookupView
 from ui.views.validation_view import ValidationView
 from ui.views.master_view import MasterView
 from ui.views.standard_view import StandardView
@@ -72,6 +73,7 @@ IMPLEMENTED: dict[str, Callable[[AppContext, ViewHost], BaseView]] = {
     "group_aggregate": GroupView,
     "pivot_unpivot": PivotView,
     "lookup_join": LookupView,
+    "partial_lookup": PartialLookupView,
     "data_validation": ValidationView,
     "master_data": MasterView,
     "standardization": StandardView,

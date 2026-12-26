@@ -26,8 +26,8 @@ def draw(size: int):
     m = size * 0.04
     body = QRectF(m, m, size - 2 * m, size - 2 * m)
     grad = QLinearGradient(0, 0, size, size)
-    grad.setColorAt(0, QColor("#1f9d63"))
-    grad.setColorAt(1, QColor("#0d6b43"))
+    grad.setColorAt(0, QColor("#2A86D6"))
+    grad.setColorAt(1, QColor("#0F6CBD"))
     path = QPainterPath()
     path.addRoundedRect(body, size * 0.2, size * 0.2)
     p.fillPath(path, grad)

@@ -2,14 +2,17 @@
 from __future__ import annotations
 
 from PySide6.QtCore import Qt, Signal
-from PySide6.QtWidgets import QFrame, QLabel, QLineEdit, QTreeWidget, QTreeWidgetItem, QVBoxLayout, QWidget
+from PySide6.QtGui import QPixmap
+from PySide6.QtWidgets import (QFrame, QHBoxLayout, QLabel, QLineEdit, QTreeWidget, QTreeWidgetItem, QVBoxLayout, QWidget)
 
-from app.config import APP_NAME
+from app.config import APP_NAME, app_icon_path
 from app.constants import NAV
 from ui.icons import icon
 from ui.theme import palette
 
 ITEM_ID_ROLE = Qt.ItemDataRole.UserRole
+
+LOGO_SIZE = 28          # logical pixels; drawn from the same PNG as the application icon
 
 
 class Sidebar(QFrame):
@@ -23,9 +26,7 @@ class Sidebar(QFrame):
         lay.setContentsMargins(0, 14, 0, 8)
         lay.setSpacing(8)
 
-        brand = QLabel(f"  ▦  {APP_NAME}")
-        brand.setObjectName("Brand")
-        lay.addWidget(brand)
+        lay.addLayout(self._build_brand())
 
         self.search = QLineEdit()
         self.search.setPlaceholderText("Search operations  (Ctrl+K)")
@@ -119,3 +120,27 @@ class Sidebar(QFrame):
                     self.select(it.id)
                     self.navigate.emit(it.id)
                     return
+
+    def _build_brand(self) -> QHBoxLayout:
+        """Application icon + name at the top of the sidebar."""
+        row = QHBoxLayout()
+        row.setContentsMargins(16, 0, 12, 0)
+        row.setSpacing(10)
+        path = app_icon_path()
+        if path is not None:
+            ratio = self.devicePixelRatioF() or 1.0
+            pix = QPixmap(str(path)).scaled(int(LOGO_SIZE * ratio), int(LOGO_SIZE * ratio),
+                                            Qt.AspectRatioMode.KeepAspectRatio,
+                                            Qt.TransformationMode.SmoothTransformation)
+            pix.setDevicePixelRatio(ratio)
+            logo = QLabel()
+            logo.setPixmap(pix)
+            logo.setFixedSize(LOGO_SIZE, LOGO_SIZE)
+            logo.setAccessibleName(f"{APP_NAME} logo")
+            self.logo = logo
+            row.addWidget(logo)
+        name = QLabel(APP_NAME)
+        name.setObjectName("Brand")
+        row.addWidget(name)
+        row.addStretch(1)
+        return row

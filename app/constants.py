@@ -66,6 +66,7 @@ NAV: tuple[NavCategory, ...] = (
         NavItem("date_transform", "Date Transformation", "Reformat dates, extract parts, differences.", 3),
         NavItem("formula_ops", "Formula Operations", "Calculated columns and rounding.", 3),
         NavItem("lookup_join", "Lookup and Join", "VLOOKUP/XLOOKUP style joins.", 3),
+        NavItem("partial_lookup", "Partial Key Lookup and Join", "Find keys inside longer text and join.", 3),
         NavItem("pivot_unpivot", "Pivot and Unpivot", "Pivot and unpivot tables.", 3),
         NavItem("group_aggregate", "Group and Aggregate", "Group by with sum, count, avg, min, max.", 3),
     )),

@@ -37,7 +37,7 @@ Tab and Shift+Tab move between fields; Enter opens the selected table row.
 - **General**: Getting started, The six-step workflow, Safety: your files stay safe, Saved mappings and templates, Large files and troubleshooting, Help & Guide
 - **Dashboard**: Overview, Recent Projects, Recent Files, Processing History, Favorites
 - **Excel Operations**: Split Excel, Merge Excel, Combine Worksheets, Append Data, Compare Excel, Excel Reconciliation, Remove Duplicates, Find and Replace, Filter and Extract, Sort Data, Column Operations, Row Operations, Data Import and Export
-- **Data Transformation**: Column Mapping, Data Cleaning, Data Type Conversion, Text Transformation, Date Transformation, Formula Operations, Lookup and Join, Group and Aggregate, Pivot and Unpivot
+- **Data Transformation**: Column Mapping, Data Cleaning, Data Type Conversion, Text Transformation, Date Transformation, Formula Operations, Lookup and Join, Partial Key Lookup and Join, Group and Aggregate, Pivot and Unpivot
 - **Enterprise Tools**: File Batch Processing, Template Management, Audit Reports, Data Validation, Master Data Comparison, Data Standardization
 - **Automation**: Workflow Builder, Saved Workflows, Batch Jobs, Scheduled Tasks
 - **Administration**: Settings, Processing Logs, Database Management, About
@@ -821,6 +821,39 @@ Brings columns from a second file (the lookup table) into your main file by matc
 - The output is a new file with values only.
 
 *See also:* Merge Excel, Compare Excel, Excel Reconciliation
+
+### Partial Key Lookup and Join
+
+Finds each key of your main file INSIDE longer text in a second file, and joins the rows that contain it. Use it when the lookup cell holds more than the key, such as 'Order Number 1245 by Ahmed'.
+
+**How to use it**
+
+1. Select: add your MAIN file (the one with the keys) and its worksheet.
+2. Configure: choose the LOOKUP file with Browse, then the main key column and the lookup column whose text should contain the key.
+3. Tick the lookup columns to bring in (none ticked = all), then choose the join type and what to do when a key is found in more than one lookup row.
+4. Preview: counts of found and not found rows, the joined result, and the 'Not found' tab that lists main rows with no match and lookup rows that contain no main key.
+5. Join: writes a new file; neither input file is changed.
+
+**Example**
+
+> Main file column 'Key': 1245, 1246.   Lookup column 'Order Details': 'Order Number 1245 by Ahmed', 'Order Number 1246 by John'.
+> Main key = Key, search in = Order Details: key 1245 is joined to the Ahmed row and 1246 to the John row.
+
+**Tips**
+
+- A key matches only as a whole. 1245 is found in 'Order 1245 by Ahmed', '#1245,' and 'ORD-1245', but never in 12450, 91245 or A1245. Spaces and punctuation count as boundaries; letters and digits do not.
+- Numbers and text both work: 1245 and 1245.0 are the same key, and capitals are ignored (switchable).
+- One lookup cell may hold several keys (e.g. 'Orders 1245 and 1246'); it is found by each of them.
+- Raise 'Shortest key to search for' if very short keys such as 1 or 7 would match too many rows.
+- Tick 'Lookup status' to see Found / Not found next to every row.
+
+**Good to know**
+
+- If one key is found in several lookup rows you choose: the first row, the last row, every row (more result rows) or stop with examples.
+- Empty keys never match. The output is a new file with values only.
+- For exact matches (the whole cell equals the key) use Lookup and Join instead.
+
+*See also:* Lookup and Join, Merge Excel, Excel Reconciliation
 
 ### Group and Aggregate
 
